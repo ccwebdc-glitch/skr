@@ -48,71 +48,34 @@ export const Header: React.FC = () => {
       className={`sticky top-0 z-40 w-full transition-all duration-300 ${
         isScrolled
           ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/80 py-2.5'
-          : 'bg-white border-b border-slate-100 py-3.5'
+          : 'bg-white border-b border-slate-100 py-3'
       }`}
     >
-      {/* Top micro banner for office & phone */}
-      <div className="hidden lg:block bg-slate-900 text-slate-300 text-xs py-1.5 px-4 -mt-3.5 mb-2 font-medium">
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-6">
-            <span className="flex items-center gap-1.5 text-slate-300">
-              <MapPin className="w-3.5 h-3.5 text-rose-400" />
-              <span>Salt Lake, Kolkata (HA-112, Sec-3)</span>
-            </span>
-            <span className="text-slate-500">|</span>
-            <span className="text-emerald-400 flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              25+ Years of Admissions Expertise
-            </span>
-          </div>
-
-          <div className="flex items-center gap-5">
-            <button
-              id="topbar-callback-btn"
-              onClick={openCallbackModal}
-              className="text-xs hover:text-white transition-colors cursor-pointer text-rose-300 flex items-center gap-1"
-            >
-              <Phone className="w-3 h-3" />
-              Request Callback
-            </button>
-            <span className="text-slate-600">|</span>
-            <a
-              id="topbar-phone-link"
-              href={`tel:${BRAND_CONFIG.phoneClean}`}
-              className="text-white hover:text-rose-300 transition-colors font-semibold flex items-center gap-1"
-            >
-              <span>Helpline:</span>
-              <span className="text-rose-400">{BRAND_CONFIG.phone}</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-2 sm:gap-3">
-          {/* Brand Logo - Small with icon and complete EduMentro text on mobile, standard on desktop */}
+        <div className="flex items-center justify-between gap-2 sm:gap-4">
+          {/* Logo Section */}
           <button
             id="brand-logo-btn"
             onClick={() => handleNavClick('home')}
             className="focus:outline-none group cursor-pointer flex items-center shrink-0 min-w-0"
             aria-label="EduMentro Home"
           >
-            {/* Small version for Mobile */}
+            {/* Small on mobile */}
             <div className="block sm:hidden">
               <BrandLogo size="xs" showSubtitle={false} />
             </div>
-            {/* Standard Horizontal Brand Logo for Tablet & Desktop */}
+            {/* Standard on tablet & desktop */}
             <div className="hidden sm:block">
               <BrandLogo size="md" />
             </div>
           </button>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 shrink-0">
             <button
               id="nav-home-btn"
               onClick={() => handleNavClick('home')}
-              className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer ${
+              className={`px-2.5 xl:px-3 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 state.currentPage === 'home'
                   ? 'text-rose-600 bg-rose-50/70 font-semibold'
                   : 'text-slate-700 hover:text-rose-600 hover:bg-slate-50'
@@ -130,13 +93,13 @@ export const Header: React.FC = () => {
               <button
                 id="nav-mbbs-abroad-dropdown-btn"
                 onClick={() => handleNavClick('mbbs-abroad')}
-                className={`px-3 py-2 text-sm font-medium rounded-lg flex items-center gap-1 transition-colors cursor-pointer ${
+                className={`px-2.5 xl:px-3 py-2 text-sm font-medium rounded-lg flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
                   state.currentPage.startsWith('mbbs-abroad')
                     ? 'text-rose-600 bg-rose-50/70 font-semibold'
                     : 'text-slate-700 hover:text-rose-600 hover:bg-slate-50'
                 }`}
               >
-                <span>MBBS Abroad</span>
+                <span className="leading-none">MBBS Abroad</span>
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
               </button>
 
@@ -194,13 +157,13 @@ export const Header: React.FC = () => {
               <button
                 id="nav-mbbs-india-dropdown-btn"
                 onClick={() => handleNavClick('mbbs-india')}
-                className={`px-3 py-2 text-sm font-medium rounded-lg flex items-center gap-1 transition-colors cursor-pointer ${
+                className={`px-2.5 xl:px-3 py-2 text-sm font-medium rounded-lg flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
                   state.currentPage.startsWith('mbbs-india')
                     ? 'text-rose-600 bg-rose-50/70 font-semibold'
                     : 'text-slate-700 hover:text-rose-600 hover:bg-slate-50'
                 }`}
               >
-                <span>MBBS in India</span>
+                <span className="leading-none">MBBS in India</span>
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
               </button>
 
@@ -253,13 +216,13 @@ export const Header: React.FC = () => {
               <button
                 id="nav-courses-dropdown-btn"
                 onClick={() => handleNavClick('courses')}
-                className={`px-3 py-2 text-sm font-medium rounded-lg flex items-center gap-1 transition-colors cursor-pointer ${
+                className={`px-2.5 xl:px-3 py-2 text-sm font-medium rounded-lg flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap ${
                   state.currentPage === 'courses' || state.currentPage === 'course-detail'
                     ? 'text-rose-600 bg-rose-50/70 font-semibold'
                     : 'text-slate-700 hover:text-rose-600 hover:bg-slate-50'
                 }`}
               >
-                <span>Other Courses</span>
+                <span className="leading-none">Other Courses</span>
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
               </button>
 
@@ -303,60 +266,82 @@ export const Header: React.FC = () => {
             <button
               id="nav-parents-btn"
               onClick={() => handleNavClick('parents')}
-              className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer ${
+              className={`px-2.5 xl:px-3 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 state.currentPage === 'parents'
                   ? 'text-rose-600 bg-rose-50/70 font-semibold'
                   : 'text-slate-700 hover:text-rose-600 hover:bg-slate-50'
               }`}
             >
-              Parent Zone
+              <span className="leading-none">Parent Zone</span>
             </button>
 
             <button
               id="nav-students-btn"
               onClick={() => handleNavClick('students')}
-              className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer ${
+              className={`px-2.5 xl:px-3 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 state.currentPage === 'students'
                   ? 'text-rose-600 bg-rose-50/70 font-semibold'
                   : 'text-slate-700 hover:text-rose-600 hover:bg-slate-50'
               }`}
             >
-              Student Stories
+              <span className="leading-none">Student Stories</span>
             </button>
 
             <button
               id="nav-about-btn"
               onClick={() => handleNavClick('about')}
-              className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer ${
+              className={`px-2.5 xl:px-3 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 state.currentPage === 'about'
                   ? 'text-rose-600 bg-rose-50/70 font-semibold'
                   : 'text-slate-700 hover:text-rose-600 hover:bg-slate-50'
               }`}
             >
-              About Us
+              <span className="leading-none">About Us</span>
             </button>
 
             <button
               id="nav-contact-btn"
               onClick={() => handleNavClick('contact')}
-              className={`px-3 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer ${
+              className={`px-2.5 xl:px-3 py-2 text-sm font-medium rounded-lg transition-colors cursor-pointer whitespace-nowrap ${
                 state.currentPage === 'contact'
                   ? 'text-rose-600 bg-rose-50/70 font-semibold'
                   : 'text-slate-700 hover:text-rose-600 hover:bg-slate-50'
               }`}
             >
-              Contact
+              <span className="leading-none">Contact</span>
             </button>
           </nav>
 
           {/* Right Action buttons */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Search Trigger (⌘K) - Hidden on mobile, visible on desktop/tablet */}
+          <div className="flex items-center justify-end gap-2 sm:gap-3 shrink-0">
+            {/* Direct Helpline - Desktop */}
+            <a
+              id="header-helpline-link"
+              href={`tel:${BRAND_CONFIG.phoneClean}`}
+              className="hidden xl:flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 hover:text-rose-600 bg-slate-50 hover:bg-rose-50/60 rounded-xl border border-slate-200/70 transition-colors whitespace-nowrap"
+            >
+              <Phone className="w-3.5 h-3.5 text-rose-600 animate-pulse shrink-0" />
+              <span className="w-[108px] h-[17px] inline-flex items-center leading-none truncate">
+                {BRAND_CONFIG.phone}
+              </span>
+            </a>
+
+            {/* Direct Helpline Call Icon - Mobile */}
+            <a
+              id="mobile-header-helpline-btn"
+              href={`tel:${BRAND_CONFIG.phoneClean}`}
+              aria-label="Call EduMentro Helpline"
+              className="lg:hidden p-2 text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-xl transition-colors shrink-0"
+            >
+              <Phone className="w-4 h-4" />
+            </a>
+
+            {/* Search Trigger (⌘K) - Visible on tablet & desktop */}
             <button
               id="header-search-btn"
               onClick={openSearch}
               title="Search courses, countries, states (⌘K)"
-              className="hidden md:flex p-2 sm:px-3 sm:py-2 text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 rounded-xl items-center gap-1.5 transition-colors cursor-pointer"
+              className="hidden sm:flex p-2 sm:px-3 sm:py-2 text-xs font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 rounded-xl items-center gap-1.5 transition-colors cursor-pointer"
             >
               <Search className="w-4 h-4 text-slate-500" />
               <span className="inline">Search</span>
@@ -365,11 +350,11 @@ export const Header: React.FC = () => {
               </kbd>
             </button>
 
-            {/* Primary CTA: Counselling Button (Kept prominent on mobile and desktop) */}
+            {/* Primary CTA: Counselling Button */}
             <button
               id="header-counselling-cta-btn"
               onClick={() => openLeadModal({ source: 'Header Main CTA' })}
-              className="px-3.5 py-2 sm:px-5 sm:py-2.5 text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 hover:from-rose-700 hover:to-red-800 rounded-xl shadow-md shadow-rose-600/25 hover:shadow-lg hover:shadow-rose-600/35 transition-all transform active:scale-95 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-rose-600 via-red-600 to-rose-700 hover:from-rose-700 hover:to-red-800 rounded-xl shadow-md shadow-rose-600/25 hover:shadow-lg hover:shadow-rose-600/35 transition-all transform active:scale-95 flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-rose-200" />
               <span className="hidden sm:inline">GET FREE COUNSELLING</span>
