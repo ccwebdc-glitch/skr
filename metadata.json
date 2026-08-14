@@ -1,0 +1,8 @@
+{
+  "name": "Remix EduMentro",
+  "description": "Modern Education Intelligence, Counselling, and Admission Assistance Platform for MBBS in India \u0026 Abroad and Professional Courses.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
